@@ -94,7 +94,7 @@ public class BroadcastChecks
         Assert.True(Math.Abs(got - 5.5) < 0.0001,
             $"330 minutes is five and a half hours. HoursOnAir(330) returned {got}.\n"
             + (Math.Abs(got - 5.0) < 0.0001
-                ? "You got 5, so the halves are being thrown away — the demo's generator bug, "
+                ? "You got 5, so the halves are being thrown away — the demo's minutes-a-song bug, "
                   + "in your own code.\n"
                   + "In C#, a whole number divided by a "
                   + "whole number is a WHOLE NUMBER: the division happens first, the remainder "

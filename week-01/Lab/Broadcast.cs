@@ -46,7 +46,7 @@ public static class Broadcast
     // is — including the part hours.
     //   330 minutes  →  5.5    // five and a half hours on air
     // ⚠️ Read the check's message carefully when this one fails. It is the
-    //    generator bug from the demo, arriving in your own code.
+    //    minutes-a-song bug from the demo, arriving in your own code.
     public static double HoursOnAir(int minutes)
     {
         return 0;
