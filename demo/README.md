@@ -1,6 +1,6 @@
 # demo/ — your instructor's code, pushed during class
 
-From week 8, the instructor builds part of the lab's station live in class and pushes each finished file here, in a folder for that week (`demo/week-08/`, …). You copy it into your own project at the start of the matching lab task, and read and run it while you work. The lab README gives the exact commands.
+The instructor builds part of the lab's station live in class and pushes each finished file here, in a folder for that week (`demo/week-01/`, …). You copy it into your own project at the start of the matching lab task, and read and run it while you work. The lab README gives the exact commands.
 
 - **You never edit these files** — they're the instructor's, so copying one in can never overwrite your work.
 - **A folder starts empty and fills up during that week's class.** Working at home after class? The files are already here.
