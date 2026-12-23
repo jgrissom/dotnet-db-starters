@@ -41,5 +41,10 @@ Console.WriteLine($"Frequency:     {frequency} FM");
 Console.WriteLine($"Songs queued:  {songsQueued}");
 Console.WriteLine($"Request line:  {requestLineOpen}");
 Console.WriteLine();
+double minutesOfMusic = 43;
+
+double minutesPerSong = minutesOfMusic / songsQueued;
+Console.WriteLine($"That's {minutesPerSong} minutes a song.");
+Console.WriteLine();
 
 Console.WriteLine("Keep it quiet out there.");
