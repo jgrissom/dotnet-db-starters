@@ -72,7 +72,9 @@ jobs:
             week=$(dirname "$checks")
             echo "── $checks (against an untouched dotnet new console)"
             rm -rf /tmp/probe && mkdir -p /tmp/probe
-            dotnet new console -o /tmp/probe/Project --no-restore
+            # -f names .NET 10, as the homework does: the runner has newer SDKs
+            # too, and the checks cannot load a project made for one of those.
+            dotnet new console -o /tmp/probe/Project -f net10.0 --no-restore
             cp -r "$checks" /tmp/probe/Project.Checks
             if ! dotnet build /tmp/probe/Project.Checks -warnaserror -nologo; then
               echo "::error::$checks does not build"
