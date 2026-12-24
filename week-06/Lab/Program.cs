@@ -13,6 +13,7 @@
 //
 //     r  take a request        a  put the hour on air
 //     h  redraw the hour       c  the switchboard
+//     l  the log               m  write down a meter reading
 //     q  end the shift
 //
 // ⚠️ Spectre reads [square brackets] as formatting instructions, so
@@ -87,13 +88,16 @@ hour.Add(slackWater);
 hour.Add(new WeatherBed("clear, four below, wind out of the northwest"));
 hour.Add(longWayRound);
 
+// What has happened on the desk tonight. This one is your instructor's.
+var log = new DeskLog();
+
 DrawHour();
 
 int next = 0;
 
 while (true)
 {
-    Console.Write("[r]equest  [h]our  [a]ir  [c] switchboard  [q]uit: ");
+    Console.Write("[r]equest  [h]our  [a]ir  [c] switchboard  [l]og  [m]eter  [q]uit: ");
     string? key = Console.ReadLine();
 
     // q is the DJ going home; null is the line going dead. Either ends it.
@@ -120,8 +124,16 @@ while (true)
             DrawSwitchboard();
             break;
 
+        case "l":
+            DrawLog();
+            break;
+
+        case "m":
+            ReadTheMeter();
+            break;
+
         default:
-            AnsiConsole.MarkupLine($"[{Dim}]The desk has five buttons. That wasn't one.[/]");
+            AnsiConsole.MarkupLine($"[{Dim}]The desk has seven keys. That wasn't one.[/]");
             break;
     }
 
@@ -171,6 +183,7 @@ void TakeRequest()
     // hands back whichever it was.
     Caller caller = switchboard.Take(who);
     caller.Asks(song);
+    log.TookCall(caller.Name);
 
     // And it goes in the hour, because a request nobody plays is a
     // conversation. Same object: the song on the board is the song on air.
@@ -242,4 +255,34 @@ void DrawSwitchboard()
     AnsiConsole.Write(board);
     AnsiConsole.MarkupLine($"[{Dim}]{switchboard.Count} on the switchboard.[/]");
     AnsiConsole.WriteLine();
+}
+
+void DrawLog()
+{
+    AnsiConsole.Write(new Rule($"[{Violet}]the log[/]")
+        .RuleStyle(Style.Parse(Dim))
+        .LeftJustified());
+
+    foreach (string line in log.Lines())
+    {
+        AnsiConsole.MarkupLine($"[{Fg}]  {Markup.Escape(line)}[/]");
+    }
+
+    AnsiConsole.MarkupLine($"[{Dim}]Transmitter: {log.LastWatts()} watts at the last reading.[/]");
+}
+
+void ReadTheMeter()
+{
+    Console.Write("  The meter says (watts): ");
+    string? typed = Console.ReadLine();
+
+    if (int.TryParse((typed ?? "").Trim(), out int watts) && watts >= 0)
+    {
+        log.TookReading(watts);
+        AnsiConsole.MarkupLine($"  [{Dim}]Written down.[/]");
+    }
+    else
+    {
+        AnsiConsole.MarkupLine($"  [{Dim}]That isn't a number of watts. Nothing written down.[/]");
+    }
 }

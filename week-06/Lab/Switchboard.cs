@@ -1,14 +1,8 @@
 // ═══════════════════════════════════════════════════════════════════
-//  ANSWER KEY — KDXR 88.1 "The Owl", who has rung the desk tonight.
+//  KDXR 88.1 "The Owl" — who has called the desk tonight.
 //
-//  Add / Count / All ship finished (week 4). Tasks 3 and 4 are the two
-//  new members, and they are one idea in two halves: Find is allowed to
-//  come back with nothing, and Take is the place that copes with it.
-//
-//  ⚠️ The reference-identity beat lives here, and it is what checks 3 and
-//  4 actually assert: Find hands back THE caller on the board, never a
-//  new one with the same name. Take then hands back that same object
-//  again. Two names for one person.
+//  WEEK 5, FINISHED. Nothing in here needs touching. Check 1 goes red
+//  if it changes.
 // ═══════════════════════════════════════════════════════════════════
 
 public class Switchboard
@@ -27,7 +21,7 @@ public class Switchboard
         return new List<Caller>(_callers);
     }
 
-    // Task 3. Walk the board; hand back the caller, or nothing.
+    // Walk the board; hand back the caller, or nothing.
     // The `return null` goes AFTER the loop — inside it, the method gives
     // up on the first caller whose name doesn't match.
     public Caller? Find(string name)
@@ -43,7 +37,7 @@ public class Switchboard
         return null;
     }
 
-    // Task 4. One door for "a call came in".
+    // One door for "a call came in".
     //
     // Both roads end in the same place: the call is counted whether they
     // were already on the board or not, so Calls() sits after the `if`
