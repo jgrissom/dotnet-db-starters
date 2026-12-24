@@ -77,7 +77,7 @@ while (true)
             break;
 
         default:
-            AnsiConsole.MarkupLine($"[{Dim}]The desk has four buttons. That wasn't one.[/]");
+            AnsiConsole.MarkupLine($"[{Dim}]That isn't one of the buttons.[/]");
             break;
     }
 

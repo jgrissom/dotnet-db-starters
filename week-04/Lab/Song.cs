@@ -5,7 +5,7 @@
 //  a class that is four public fields and a constructor. It compiles, it
 //  runs, and the board draws fine.
 //
-//  It is also completely defenceless. Anything, anywhere in the program,
+//  It is also completely defenseless. Anything, anywhere in the program,
 //  can reach in and write anything it likes into any of these — a blank
 //  title, a negative duration, a play count that never happened. Nothing
 //  in C# will stop it and nothing will warn you.
