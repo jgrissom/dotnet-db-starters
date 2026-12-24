@@ -2,7 +2,7 @@
 //  KDXR 88.1 "The Owl" — the legal ID.
 //
 //  Your week 6 work, FINISHED, untouched by the update. Twelve seconds,
-//  counts its own airings, still has a voice — nothing in here changes
+//  counts its own airings — nothing in here changes
 //  tonight.
 // ═══════════════════════════════════════════════════════════════════
 

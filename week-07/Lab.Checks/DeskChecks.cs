@@ -160,7 +160,7 @@ public class DeskChecks
 
         Assert.True(board.Count == 1,
             $"Taking a call from a caller already on the board left {board.Count} caller(s) "
-            + "on it. Dorothy rang; nobody new signed up.");
+            + "on it. Dorothy called; nobody new signed up.");
 
         Assert.True(dorothy.CallsTonight == 1,
             $"Dorothy took a call and HER CallsTonight says {dorothy.CallsTonight}. The "

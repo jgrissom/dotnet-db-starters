@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════
-//  KDXR 88.1 "The Owl" — who has rung the desk tonight.
+//  KDXR 88.1 "The Owl" — who has called the desk tonight.
 //
 //  Your week 5 work, finished — except that the scheduler update
 //  "improved" Take. Task 4 is where you prove what Take has to hand

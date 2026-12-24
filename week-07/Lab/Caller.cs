@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════
-//  KDXR 88.1 "The Owl" — somebody who rang the request line.
+//  KDXR 88.1 "The Owl" — somebody who called the request line.
 //
 //  Your week 5 work, FINISHED, untouched by the update. One count per
 //  caller, a Favorite that only Asks() moves — nothing in here changes
@@ -21,7 +21,7 @@ public class Caller
         CallsTonight++;
     }
 
-    // Song? — a caller who has just rung has not asked for
+    // Song? — a caller who has just called has not asked for
     // anything yet, and null is the honest answer rather than a made-up
     // song. Asks() is the only way it moves.
     public Song? Favorite { get; private set; }

@@ -12,7 +12,11 @@
 //
 //     r  take a request        a  put the hour on air
 //     h  redraw the hour       c  the switchboard
-//     q  end the shift
+//     d  put a caller in the ticket drawing
+//     w  pick the winner       q  end the shift
+//
+// The drawing (d and w) is your instructor's, and it is here for this week
+// only. It has two bugs of its own, in Drawing.cs.
 //
 // ⚠️ Spectre reads [square brackets] as formatting instructions, so
 //    anything a human typed goes through Markup.Escape first.
@@ -74,6 +78,13 @@ dorothy.Calls();
 bex.Calls();
 teodoro.Calls();
 
+// The ticket drawing. Your instructor's. Three callers are in it already.
+var drawing = new Drawing();
+
+drawing.Enter(dorothy);
+drawing.Enter(bex);
+drawing.Enter(teodoro);
+
 // The hour, as it stands at four in the morning. Four different classes are
 // in this one list. It holds them because each one keeps IScheduleItem's
 // promise, and for no other reason at all.
@@ -92,7 +103,7 @@ int next = 0;
 
 while (true)
 {
-    Console.Write("[r]equest  [h]our  [a]ir  [c] switchboard  [q]uit: ");
+    Console.Write("[r]equest  [h]our  [a]ir  [c] switchboard  [d]rawing  [w]inner  [q]uit: ");
     string? key = Console.ReadLine();
 
     // q is the DJ going home; null is the line going dead. Either ends it.
@@ -119,8 +130,16 @@ while (true)
             DrawSwitchboard();
             break;
 
+        case "d":
+            EnterTheDrawing();
+            break;
+
+        case "w":
+            PickTheWinner();
+            break;
+
         default:
-            AnsiConsole.MarkupLine($"[{Dim}]The desk has five buttons. That wasn't one.[/]");
+            AnsiConsole.MarkupLine($"[{Dim}]The desk has seven buttons. That wasn't one.[/]");
             break;
     }
 
@@ -240,4 +259,58 @@ void DrawSwitchboard()
     AnsiConsole.Write(board);
     AnsiConsole.MarkupLine($"[{Dim}]{switchboard.Count} on the switchboard.[/]");
     AnsiConsole.WriteLine();
+}
+
+// ── the ticket drawing (your instructor's) ─────────────────────────────────
+
+void EnterTheDrawing()
+{
+    Console.Write("  Who's entering: ");
+    string who = (Console.ReadLine() ?? "").Trim();
+
+    Caller? caller = switchboard.Find(who);
+
+    if (caller == null)
+    {
+        AnsiConsole.MarkupLine($"  [{Dim}]Nobody on the switchboard by that name.[/]");
+        return;
+    }
+
+    if (drawing.Enter(caller))
+    {
+        AnsiConsole.MarkupLine($"  [{Fg}]{Markup.Escape(caller.Name)} is in the drawing.[/]");
+    }
+    else
+    {
+        AnsiConsole.MarkupLine($"  [{Coral}]{Markup.Escape(caller.Name)} is already in the drawing.[/]");
+    }
+
+    int number = 1;
+
+    foreach (Caller entry in drawing.All())
+    {
+        AnsiConsole.MarkupLine($"    [{Dim}]{number}.[/] [{Violet}]{Markup.Escape(entry.Name)}[/]");
+        number++;
+    }
+
+    AnsiConsole.MarkupLine($"  [{Dim}]{drawing.Count} people in the drawing.[/]");
+}
+
+void PickTheWinner()
+{
+    Console.Write("  Pick a number: ");
+    string typed = (Console.ReadLine() ?? "").Trim();
+
+    // What isn't a number becomes 0, and nobody has number 0.
+    int.TryParse(typed, out int number);
+
+    Caller? winner = drawing.Winner(number);
+
+    if (winner == null)
+    {
+        AnsiConsole.MarkupLine($"  [{Dim}]Nobody in the drawing has that number.[/]");
+        return;
+    }
+
+    AnsiConsole.MarkupLine($"  [{Coral}]Number {number} wins:[/] [{Fg}]{Markup.Escape(winner.Name)}[/]");
 }
