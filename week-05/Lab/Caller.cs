@@ -51,7 +51,7 @@ public class Caller
 
     // TODO — Task 5. What they asked for.
     //
-    // A caller who has just rung for the first time has not asked for
+    // A caller who has just called for the first time has not asked for
     // anything yet, and there is no sensible song to pretend they did.
     // That is what `Song?` is for: the question mark says "there might
     // not be one", and `null` is the honest answer until there is.

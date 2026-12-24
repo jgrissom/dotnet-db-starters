@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════
-//  KDXR 88.1 "The Owl" — who has rung the desk tonight.
+//  KDXR 88.1 "The Owl" — who has called the desk tonight.
 //
 //  The same shape as last week's Rotation: a class that owns a private
 //  list, with the only ways in and out written on the outside. Those
@@ -11,7 +11,7 @@
 
 public class Switchboard
 {
-    // Everyone who has rung tonight. PRIVATE — the members below are the
+    // Everyone who has called tonight. PRIVATE — the members below are the
     // only way in, which is why nothing outside can quietly empty it.
     private readonly List<Caller> _callers = new List<Caller>();
 
@@ -49,7 +49,7 @@ public class Switchboard
     //
     // One door for "a call came in", and it has to work for both kinds of
     // caller: a regular who is already on the board, and somebody who has
-    // never rung before.
+    // never called before.
     //
     // Ask Find first. If it hands back a caller, that is the one — use it,
     // don't make a second Dorothy. If it hands back null, then this really

@@ -6,10 +6,14 @@
 // one of them cannot tell three people apart and the other treats every
 // regular as a stranger.
 //
+// The rotation under it is drawn out of Rotation.cs, which is your
+// instructor's file tonight. It fills in as you copy each version in.
+//
 // Run it with:   dotnet run --project week-05/Lab
 //
-//     r  take a request        c  redraw the switchboard
-//     p  play the next cart    q  end the shift
+//     r  take a request        n  play a cart by its name
+//     p  play the next cart    c  redraw the desk
+//                              q  end the shift
 //
 // ⚠️ Spectre reads [square brackets] as formatting instructions, so
 //    anything a human typed goes through Markup.Escape first.
@@ -46,7 +50,7 @@ AnsiConsole.WriteLine();
 
 // Three carts loaded, same as last week. (A "cart" is one playable thing —
 // one song, one jingle, one ad. Short for "cartridge": a case of looped tape
-// that played once and rewound itself.) Rotation and Song both ship finished.
+// that played once and rewound itself.) Song ships finished.
 var rotation = new Rotation();
 rotation.Add(new Song("Nightjar", "The Lamplighters", 227));
 rotation.Add(new Song("Slack Water", "Marguerite Vance", 252));
@@ -72,12 +76,13 @@ bex.Calls();
 teodoro.Calls();
 
 DrawSwitchboard();
+DrawRotation();
 
 int next = 0;
 
 while (true)
 {
-    Console.Write("[r]equest  [p]lay  [c] switchboard  [q]uit: ");
+    Console.Write("[r]equest  [p]lay  [n]ame a cart  [c] redraw  [q]uit: ");
     string? key = Console.ReadLine();
 
     // q is the DJ going home; null is the line going dead. Either ends it.
@@ -96,23 +101,47 @@ while (true)
             PlayNext();
             break;
 
+        case "n":
+            PlayByName();
+            break;
+
         case "c":
             // Nothing to do — the redraw at the bottom of the loop is the
             // whole point of this key.
             break;
 
         default:
-            AnsiConsole.MarkupLine($"[{Dim}]The desk has four buttons. That wasn't one.[/]");
+            AnsiConsole.MarkupLine($"[{Dim}]The desk has five buttons. That wasn't one.[/]");
             break;
     }
 
     AnsiConsole.WriteLine();
     DrawSwitchboard();
+    DrawRotation();
 }
 
 AnsiConsole.WriteLine();
 AnsiConsole.MarkupLine($"[{Fg}]{Broadcast.CallSign()} - that's the shift. "
     + $"{switchboard.Count} on the switchboard.[/]");
+// What never went out. Unplayed() hands back a list, so the desk just reads it.
+List<Song> unplayed = rotation.Unplayed();
+
+AnsiConsole.MarkupLine($"[{Fg}]{rotation.TotalPlays()} plays tonight.[/]");
+
+if (unplayed.Count == 0)
+{
+    AnsiConsole.MarkupLine($"[{Fg}]Left unplayed: nothing.[/]");
+}
+else
+{
+    AnsiConsole.MarkupLine($"[{Fg}]Left unplayed:[/]");
+
+    foreach (Song song in unplayed)
+    {
+        AnsiConsole.MarkupLine($"[{Dim}]  {Markup.Escape(song.Title)}[/]");
+    }
+}
+
 AnsiConsole.MarkupLine($"[{Dim}]Keep it quiet out there.[/]");
 
 // ── the desk ───────────────────────────────────────────────────────────────
@@ -145,6 +174,50 @@ void PlayNext()
 
     AnsiConsole.MarkupLine($"  [{Coral}]On air:[/] [{Fg}]{Markup.Escape(song.Title)}[/] "
         + $"[{Dim}]-[/] [{Fg}]{Markup.Escape(song.Artist)}[/] [{Dim}]({song.Length})[/]");
+}
+
+void PlayByName()
+{
+    Console.Write("  Cart: ");
+    string? typed = Console.ReadLine();
+    string title = typed == null ? "" : typed.Trim();
+
+    // PlayByTitle says whether there was a cart by that name to play.
+    if (rotation.PlayByTitle(title))
+    {
+        AnsiConsole.MarkupLine($"  [{Coral}]On air:[/] [{Fg}]{Markup.Escape(title)}[/] "
+            + $"[{Dim}](asked for by name)[/]");
+    }
+    else
+    {
+        AnsiConsole.MarkupLine($"  [{Dim}]No cart by that name. Nothing played.[/]");
+    }
+}
+
+void DrawRotation()
+{
+    AnsiConsole.Write(new Rule($"[{Violet}]rotation[/]")
+        .RuleStyle(Style.Parse(Dim))
+        .LeftJustified());
+
+    var carts = new Table()
+        .Border(TableBorder.Rounded)
+        .BorderColor(Color.FromHex(Dim))
+        .AddColumn($"[{Dim}]CART[/]")
+        .AddColumn($"[{Dim}]LENGTH[/]")
+        .AddColumn($"[{Dim}]PLAYS[/]");
+
+    foreach (Song song in rotation.All())
+    {
+        carts.AddRow(
+            $"[{Fg}]{Markup.Escape(song.Title)}[/]",
+            $"[{Dim}]{song.Length}[/]",
+            $"[{Coral}]{song.PlaysTonight}[/]");
+    }
+
+    AnsiConsole.Write(carts);
+    AnsiConsole.MarkupLine($"[{Dim}]{rotation.TotalPlays()} plays tonight.[/]");
+    AnsiConsole.WriteLine();
 }
 
 void DrawSwitchboard()

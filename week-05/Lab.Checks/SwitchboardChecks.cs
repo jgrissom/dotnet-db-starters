@@ -118,7 +118,7 @@ public class SwitchboardChecks
 
         var stranger = new Caller("Ray");
         Assert.True(stranger.CallsTonight == 0,
-            $"A caller who has only just rung says they have called {stranger.CallsTonight} "
+            $"A caller who has only just called says they have called {stranger.CallsTonight} "
             + "times tonight. A brand-new Caller starts at 0 — if it doesn't, the count is "
             + "still coming from somewhere shared.");
     }
@@ -163,7 +163,7 @@ public class SwitchboardChecks
             + "INSIDE the foreach and the `return null` goes after it.");
 
         Assert.True(switchboard.Find("Halvorsen") == null,
-            "Find(\"Halvorsen\") handed back a caller, and nobody by that name has ever rung "
+            "Find(\"Halvorsen\") handed back a caller, and nobody by that name has ever called "
             + "the desk.\n"
             + "When the loop finds nobody, the honest answer is `null` — which is exactly "
             + "why the return type is written `Caller?` and not `Caller`. The question mark "
@@ -212,11 +212,11 @@ public class SwitchboardChecks
             + "    caller.Calls();        // ← outside the if\n"
             + "    return caller;");
 
-        // Now somebody who has never rung.
+        // Now somebody who has never called.
         Caller ray = switchboard.Take("Ray");
 
         Assert.True(switchboard.Count == 2,
-            $"Ray has never rung the desk before, and after his call the switchboard holds "
+            $"Ray has never called the desk before, and after his call the switchboard holds "
             + $"{switchboard.Count} caller(s) instead of 2. When Find comes back null this "
             + "really is somebody new — make a Caller and Add them to the board, or they "
             + "vanish the moment the method returns.");
@@ -260,7 +260,7 @@ public class SwitchboardChecks
         var bex = new Caller("Bex");
 
         Assert.True(bex.Favorite == null,
-            "A caller who has only just rung already has a Favorite. Before they ask for "
+            "A caller who has only just called already has a Favorite. Before they ask for "
             + "anything there is nothing to report, and `null` is the right answer rather "
             + "than a made-up song:\n"
             + "    public Song? Favorite { get; private set; }\n"
